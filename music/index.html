@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/style.css?v=2">
   <link rel="stylesheet" href="../assets/site.css?v=1">
   <script src="../assets/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="../assets/studio.css">
+  <script src="../assets/studio.js" defer></script>
 </head>
 <body class="personal-site personal-music">
   <a class="skip" href="#main">跳到正文</a>
@@ -26,10 +28,30 @@
       <header class="section-intro-block music-title">
         <div>
           <h1>音乐</h1>
-          <p class="page-intro">吉他和最近在听的乐队。</p>
+          <nav class="jump"><a href="#fretboard">指板</a><a href="#journal">Journal</a><a href="#practice">计时器</a><a href="#sounds">最近在听</a></nav>
         </div>
         <div class="music-title-record" aria-hidden="true"></div>
       </header>
+      <section id="fretboard" class="lab">
+        <div class="labtop"><h2>Fretboard</h2><span>STANDARD · E A D G B E</span></div>
+        <div class="bar">
+          <select id="mode" aria-label="练习模式"><option>看图</option><option>猜音名</option><option>找位置</option></select>
+          <select id="range" aria-label="品位范围"><option>0–12 品</option><option>0–5 品</option><option>5–9 品</option><option>9–12 品</option><option>12–24 品</option></select>
+          <select id="string" aria-label="练习弦"><option>全部弦</option><option>1 弦</option><option>2 弦</option><option>3 弦</option><option>4 弦</option><option>5 弦</option><option>6 弦</option></select>
+          <button id="spell">♯ / ♭</button><button id="hide">隐藏音名</button>
+        </div>
+        <div class="rail" tabindex="0" aria-label="指板，可横向滚动"><div id="neck"></div></div>
+        <div class="bar"><strong id="prompt"></strong><span id="result" role="status"></span><button id="next">下一题 →</button></div>
+        <div id="choices" class="bar"></div>
+        <div class="bar chords"><b>和弦试听</b><button>C</button><button>F</button><button>G</button><button>Am</button><button id="clear">清除高亮</button><span id="tones"></span></div>
+      </section>
+      <section id="journal">
+        <div class="labtop"><h2>Journal</h2><span id="total"></span></div>
+        <form id="log"><div class="bar"><input id="day" type="date" required aria-label="日期"><input id="mins" type="number" min="1" max="1440" placeholder="分钟" aria-label="练习分钟"><input id="song" maxlength="120" placeholder="曲目 / 练习内容" aria-label="曲目或练习内容"><button type="button" id="capture">带入自测</button></div>
+        <textarea id="memo" rows="3" placeholder="今天练了什么？下次从哪里接着练？" aria-label="练习记录"></textarea>
+        <div class="bar"><button class="primary">保存记录</button><button type="button" id="cancel" hidden>取消编辑</button><button type="button" id="backup" hidden>导出 Markdown ↓</button><span role="status" id="msg">仅存于本浏览器</span></div></form>
+        <div id="entries"></div>
+      </section>
       <section class="listening" id="sounds" aria-labelledby="listening-title">
         <h2 id="listening-title">最近在听</h2>
         <div class="artists" lang="en">
