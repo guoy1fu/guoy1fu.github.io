@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="guoy1fu 的吉他、听歌收藏和练习工具。">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>Studio · 音乐 · guoy1fu</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css?v=2">
+  <link rel="stylesheet" href="../../assets/site.css?v=1">
+  <script src="../../assets/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../assets/studio.css?v=4">
+
+</head>
+<body class="personal-site personal-music">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header shell">
+    <a class="brand" href="../../" aria-label="guoy1fu 首页"><span class="brand-mark" aria-hidden="true">g.</span><span>guoy1fu</span></a>
+    <nav class="site-nav" aria-label="网站栏目">
+      <a href="../../music/" aria-current="page">音乐</a>
+      <a href="../../trading/">量化交易笔记</a>
+      <a href="../../essays/">随笔</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="shell music-layout">
+      <a class="back" href="../">← 音乐</a><details open class="practice-disclosure" id="practice">
+        <summary>吉他练习与手记</summary>
+        <div class="practice-content">
+          <section aria-label="Practice timer and weekly sessions" lang="en">
+            <div class="practice-tool">
+              <div class="tool-title">Session timer</div>
+              <div class="timer" id="timer" role="timer" aria-label="Session countdown">25:00</div>
+              <p class="timer-caption" id="timer-caption" aria-live="polite">Ready.</p>
+              <div class="timer-controls">
+                <button class="button dark" id="timer-start" type="button">Start <span>▷</span></button>
+                <button class="icon-button" id="timer-reset" type="button" aria-label="Reset timer">↺</button>
+              </div>
+              <div class="weekly">
+                <div><strong>This week</strong><span id="weekly-count">0 / 3</span></div>
+                <label><input type="checkbox" data-practice="0"> Session 01</label>
+                <label><input type="checkbox" data-practice="1"> Session 02</label>
+                <label><input type="checkbox" data-practice="2"> Session 03</label>
+                <small id="storage-notice">Saved in this browser. Resets on Monday.</small>
+              </div>
+            </div>
+          </section>
+          <section id="notebook" aria-labelledby="notebook-title" lang="en">
+            <h2 id="notebook-title">Scratchpad</h2>
+            <form id="note-form" class="note-form">
+              <label for="note-text">New note</label>
+              <textarea id="note-text" rows="5" maxlength="3000" placeholder="Riffs, chords, ideas…" required></textarea>
+              <div class="note-actions">
+                <span id="note-status" role="status">Private · Browser storage</span>
+                <button class="button dark" type="submit">Save <span>↗</span></button>
+              </div>
+              <div class="saved-notes" id="saved-notes"></div>
+              <button id="export-notes" class="underlined export" type="button" hidden>Export notes ↓</button>
+            </form>
+          </section>
+        </div>
+      </details>    </div>
+  </main>
+  <footer class="footer shell">
+    <span>© <span data-year>2026</span> guoy1fu</span>
+    <a href="https://github.com/guoy1fu">GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
